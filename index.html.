@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVID AI</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+h1 {
+  font-size: 42px;
+  color: #38bdf8;
+}
+p {
+  font-size: 20px;
+}
+button {
+  background: #0ea5e9;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 10px;
+  font-size: 18px;
+}
+</style>
+</head>
+<body>
+<h1>AVID AI</h1>
+<p>Добро пожаловать!</p>
+<p>Мой первый сайт создан на GitHub.</p>
+<button onclick="alert('Привет, Авид!')">Начать</button>
+</body>
+</html>
