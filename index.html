@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой голосовой помощник</title>
+  <style>
+    body {
+      background: #101827;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px 15px;
+    }
+    h1 { color: #61dafb; }
+    button {
+      padding: 16px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 12px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    #start { background: #16a34a; color: white; }
+    #stop { background: #dc2626; color: white; }
+    #status { margin-top: 25px; }
+  </style>
+</head>
+<body>
+  <h1>Мой голосовой помощник</h1>
+  <p>Нажми кнопку и говори со мной.</p>
+  <button id="start">🎤 Начать говорить</button>
+  <button id="stop">⏹ Остановить</button>
+  <p id="status">Ожидаю команду...</p>
+  <script>
+    const recognition = window.SpeechRecognition
+      ? new SpeechRecognition()
+      : window.webkitSpeechRecognition
+        ? new webkitSpeechRecognition()
+        : null;
+
+    const status = document.getElementById("status");
+
+    if (recognition) {
+      recognition.lang = "ru-RU";
+      recognition.onresult = event => {
+        status.textContent =
+          "Ты сказал: " + event.results[0][0].transcript;
+      };
+      recognition.onerror = () => {
+        status.textContent = "Не удалось распознать речь.";
+      };
+      document.getElementById("start").onclick = () => {
+        recognition.start();
+        status.textContent = "Слушаю тебя...";
+      };
+      document.getElementById("stop").onclick = () => {
+        recognition.stop();
+        status.textContent = "Остановлено.";
+      };
+    } else {
+      status.textContent = "Голосовое распознавание не поддерживается этим браузером.";
+    }
+  </script>
+</body>
+</html>
